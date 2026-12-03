@@ -75,10 +75,14 @@ function Products() {
         {products.map((product) => (
           <div className="product-card" key={product.id}>
             
-            {/* Image with Hover Effect */}
+            {/* Image with Hover Effect and Fallback */}
             <Link to={`/products/${product.id}`} className="product-image-link">
               <span className="product-badge">{product.category}</span>
-              <img src={product.image} alt={product.name} />
+              <img 
+                src={product.image || "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=500"} 
+                alt={product.name} 
+                loading="lazy"
+              />
             </Link>
 
             <div className="product-info">

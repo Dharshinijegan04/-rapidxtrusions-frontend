@@ -873,11 +873,56 @@ img { max-width: 100%; display: block; }
 .product-card:hover .product-info h3 {
   color: var(--primary);
 }
-
+/* Update the container */
 .product-actions {
   display: flex;
   gap: 10px;
-  margin-top: 15px;
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Update the Add to Cart / Login to Buy button */
+.product-card a.add-button,
+.product-card button.add-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light)) !important;
+  color: #fff !important;
+  padding: 12px 8px !important;
+  border-radius: 8px !important;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--primary-glow) !important;
+  transition: all 0.3s ease;
+  white-space: nowrap; /* This prevents the text from stacking */
+}
+
+/* Update the Details button */
+.product-card a.buy-now-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  padding: 12px 8px !important;
+  border-radius: 8px !important;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+/* Optional: On very small screens (under 400px), stack the buttons vertically */
+@media (max-width: 400px) {
+  .product-actions {
+    flex-direction: column;
+  }
 }
 
 .product-actions .add-button {
@@ -2928,26 +2973,31 @@ img { max-width: 100%; display: block; }
     height: 2.5px;
   }
 
+  /* Force bars to be white when menu is active */
+  .menu-toggle.active .bar:nth-child(1),
+  .menu-toggle.active .bar:nth-child(3) { 
+    background-color: #ffffff !important; 
+  }
+  
   .navbar.scrolled .menu-toggle .bar { background-color: var(--dark); }
-
-  .menu-toggle.active .bar:nth-child(1) { background-color: var(--primary); transform: translateY(7.5px) rotate(45deg); }
+  .menu-toggle.active .bar:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
   .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
-  .menu-toggle.active .bar:nth-child(3) { background-color: var(--primary); transform: translateY(-7.5px) rotate(-45deg); }
+  .menu-toggle.active .bar:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
   .nav-actions { display: none; }
 
-  /* FIXED: Dark frosted glass background so text is readable */
+  /* Dark frosted glass background */
   .nav-links {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100vh;
-    background: rgba(11, 30, 45, 0.92); /* Dark transparent background */
+    background: rgba(11, 30, 45, 0.98); /* Darker background */
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     flex-direction: column;
-    padding: 100px 8% 80px; /* Added bottom padding so nothing gets cut off */
+    padding: 100px 8% 80px;
     align-items: flex-start;
     gap: 5px;
     opacity: 0;
@@ -2966,13 +3016,21 @@ img { max-width: 100%; display: block; }
     transform: translateY(0);
   }
 
+  /* Keep logo white when menu is open */
+  .nav-links.show ~ .logo, 
+  .navbar.scrolled .logo { 
+    color: #ffffff !important; 
+  }
+  .navbar.scrolled .logo span { color: var(--primary-light) !important; }
+  .navbar.scrolled .logo small { color: rgba(255, 255, 255, 0.7) !important; }
+
   .nav-links > a,
   .nav-links > button {
     font-size: 20px;
     font-weight: 600;
     width: 100%;
     padding: 18px 0;
-    color: #ffffff !important; /* Changed to white to pop on the dark background */
+    color: #ffffff !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
     position: relative;
@@ -3020,34 +3078,13 @@ img { max-width: 100%; display: block; }
     border-radius: 12px;
   }
 
-  /* Auth card mobile */
-  .auth-card {
-    padding: 32px 24px;
-    border-radius: 16px;
+  /* Login Dropdown Mobile */
+  .nav-dropdown { 
+    width: 100%; 
+    position: relative; 
+    display: flex;
+    flex-direction: column;
   }
-
-  .auth-heading h1 { font-size: 26px; }
-
-  /* Orders mobile */
-  .orders-header h1 { font-size: 26px; }
-  .order-card { padding: 18px; }
-  .order-top { flex-direction: column; align-items: flex-start; }
-  .order-product { gap: 12px; padding: 10px; }
-  .order-product img { width: 52px; height: 52px; }
-  .order-product-info h4 { font-size: 14px; }
-  .order-bottom { flex-direction: column; align-items: flex-start; }
-  .order-total h3 { font-size: 20px; }
-
-  /* Checkout mobile */
-  .checkout-form-wrapper { padding: 22px 18px; }
-  .order-summary { padding: 22px 18px; position: relative; top: 0; }
-  .checkout-heading h1 { font-size: 28px; }
-  .checkout-steps { gap: 16px; }
-  .checkout-steps .step { font-size: 13px; }
-  .checkout-steps .step span { width: 26px; height: 26px; font-size: 12px; }
-
-  /* FIXED: Login dropdown stays visible and matches dark glass */
-  .nav-dropdown { width: 100%; position: relative; }
 
   .dropdown-btn {
     width: 100%;
@@ -3069,28 +3106,37 @@ img { max-width: 100%; display: block; }
     display: flex !important;
     flex-direction: column;
     padding-left: 15px;
+    align-items: flex-start;
     margin-top: 0;
     background: transparent;
     box-shadow: none;
     transition: none;
   }
 
-  .dropdown-menu a {
-    color: rgba(255, 255, 255, 0.7) !important;
-    text-align: left;
-    padding: 10px 0;
-    text-transform: none;
-    font-size: 16px;
+    /* Target the links AND the scrolled state to win the specificity battle */
+  .dropdown-menu a,
+  .navbar.scrolled .dropdown-menu a {
+    color: rgba(255, 255, 255, 0.7) !important; /* Forces text to be light */
+    text-align: left !important; 
+    width: 100%;
+    display: block;
+    padding: 12px 0 !important; 
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
     text-shadow: none;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+    border-bottom: none; 
   }
 
-  .dropdown-menu a:hover {
+  /* Fix the hover state as well */
+  .dropdown-menu a:hover,
+  .navbar.scrolled .dropdown-menu a:hover {
     color: var(--primary-light) !important;
     transform: none;
   }
 
-  /* Adjust logout button for dark background */
+  /* Logout button mobile */
   .logout-btn-desktop {
     border: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -3259,25 +3305,42 @@ img { max-width: 100%; display: block; }
 .navbar.scrolled .dropdown-btn:hover, .navbar.scrolled .dropdown-btn.active-link { color: var(--primary); }
 
 /* The Fully Transparent Dropdown Menu */
-.dropdown-menu {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%) translateY(10px);
-  
-  /* NO background, NO borders, NO box */
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  
-  min-width: 160px;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
+  /* The container for the sub-links */
+  .dropdown-menu {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    flex-direction: column;
+    padding-left: 0 !important; /* REMOVED the indent so it lines up flush left */
+    margin-top: 5px;
+    background: transparent;
+    box-shadow: none;
+    transition: none;
+  }
+
+  /* The actual links (Sign In, Register) */
+  .dropdown-menu a {
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-align: left !important; /* Forces text to align left */
+    width: 100%;
+    display: block;
+    padding: 12px 0 !important; /* Keeps the spacing */
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+    border-bottom: none; 
+  }
+
+  .dropdown-menu a:hover {
+    color: var(--primary-light) !important;
+    transform: none;
+  }
 
 /* Show on hover */
 .nav-dropdown:hover .dropdown-menu {
@@ -3316,4 +3379,32 @@ img { max-width: 100%; display: block; }
 }
 .navbar.scrolled .dropdown-menu a:hover {
   color: var(--primary) !important;
+}
+
+/* ============================================
+   FINAL FIX FOR MOBILE LOGIN DROPDOWN VISIBILITY
+   ============================================ */
+@media (max-width: 768px) {
+  /* Force the text to stay light even when the navbar is scrolled */
+  .navbar.scrolled .dropdown-menu a,
+  .dropdown-menu a {
+    color: rgba(255, 255, 255, 0.85) !important; /* Light grey/white */
+    text-align: left !important;
+    width: 100%;
+    display: block;
+    padding: 12px 0 !important;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+    border-bottom: none;
+  }
+
+  /* Hover state */
+  .navbar.scrolled .dropdown-menu a:hover,
+  .dropdown-menu a:hover {
+    color: var(--primary-light) !important;
+    transform: none;
+  }
 }

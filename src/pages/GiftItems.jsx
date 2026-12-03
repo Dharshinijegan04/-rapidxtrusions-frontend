@@ -94,14 +94,18 @@ function GiftItems() {
             <Reveal key={item.id} animation="slide-up" delay={index * 100}>
               <div className="product-card">
                 
-                {/* 1. Changed to link to product details */}
+                {/* Image with Fallback & Lazy Loading */}
                 <Link to={`/products/${item.id}`} className="product-image-link">
                   <span className="product-badge">{item.category}</span>
-                  <img src={item.image} alt={item.name} />
+                  <img 
+                    src={item.image || "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=500"} 
+                    alt={item.name} 
+                    loading="lazy"
+                  />
                 </Link>
 
                 <div className="product-info">
-                  {/* Optional: Make the title clickable too */}
+                  {/* Title link */}
                   <Link to={`/products/${item.id}`}>
                     <h3>{item.name}</h3>
                   </Link>
@@ -126,7 +130,7 @@ function GiftItems() {
                       </Link>
                     )}
 
-                    {/* 2. Changed to link to product details and renamed button */}
+                    {/* Details button */}
                     <Link to={`/products/${item.id}`} className="buy-now-btn">
                       Details
                     </Link>
